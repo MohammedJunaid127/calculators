@@ -1,15 +1,11 @@
 package com.example;
-import java.util.Scanner;
 public class App {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        System.out.println(“Usage: java –jar target/calculator.jar <num1> <operator> <num2>”);
         System.out.println("=== Simple Calculator ===");
-        System.out.print("Enter first number: ");
-        double num1 = sc.nextDouble();
-        System.out.print("Enter second number: ");
-        double num2 = sc.nextDouble();
-        System.out.print("Enter operator (+, -, *, /): ");
-        char operator = sc.next().charAt(0);
+        double num1 = Double.parseDouble(args[0]);
+        char operator = args[1].charAt(0);
+        double num2 = Double.parseDouble(args[2]);
         double result;
         switch (operator) {
             case '+':
@@ -20,7 +16,7 @@ public class App {
                 result = num1 - num2;
                 System.out.println("Result = " + result);
                 break;
-            case '*':
+            case 'x':
                 result = num1 * num2;
                 System.out.println("Result = " + result);
                 break;
@@ -35,6 +31,5 @@ public class App {
             default:
                 System.out.println("Invalid operator!");
         }
-        sc.close();
     }
 }
